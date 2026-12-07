@@ -30,16 +30,16 @@
 *Maintained by the AI instructor (Appendix B). Updated after every completed step and at the end of every session. Read this first.*
 
 ### Current position
-- Section:            not started
-- Item / step:        T1.0.1 (concept flow)
+- Section:            T1.1 — JavaScript Execution Model
+- Item / step:        T1.1.1 (concept flow)
 - Flow step:          1 of 6 — name the concept
 - File:               —
-- Machine / OS:       —
-- Last updated:       —
+- Machine / OS:       Windows (Git Bash; company-managed Node)
+- Last updated:       2026-12-07
 
 ### Completed
-- Topic items:        —
-- Milestones:         —
+- Topic items:        T1.0.1–T1.0.9
+- Milestones:         M0
 - Library steps:      —
 
 ### Open questions / doubts to revisit
@@ -55,7 +55,7 @@
 - —
 
 ### Next up
-- Start T1.0: section overview, then T1.0.1 Node.js & npm basics
+- Confirm M0 (`npm run check`), then T1.1 section overview and T1.1.1 Scopes & lexical environment
 
 ---
 
