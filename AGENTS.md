@@ -31,19 +31,19 @@
 
 ### Current position
 - Section:            T1.1 — JavaScript Execution Model
-- Item / step:        T1.1.1 (concept flow)
-- Flow step:          1 of 6 — name the concept
-- File:               —
+- Item / step:        T1.1.3 (concept flow — reteach from scratch)
+- Flow step:          2 of 6 — explain it (comprehensive, detailed, real-world analogies)
+- File:               scratch/t1.1/t1.1.3-this-exercises.ts
 - Machine / OS:       Windows (Git Bash; company-managed Node)
-- Last updated:       2026-12-07
+- Last updated:       2026-12-08
 
 ### Completed
-- Topic items:        T1.0.1–T1.0.9
+- Topic items:        T1.0.1–T1.0.9, T1.1.1, T1.1.2
 - Milestones:         M0
 - Library steps:      —
 
 ### Open questions / doubts to revisit
-- —
+- Deep confusion on `this` binding — reteach `T1.1.3` from scratch in full detail with real-world analogies at the start of the next session.
 
 ### Scores & notes
 - Event-loop quiz:    —
@@ -55,7 +55,7 @@
 - —
 
 ### Next up
-- Confirm M0 (`npm run check`), then T1.1 section overview and T1.1.1 Scopes & lexical environment
+- Reteach T1.1.3 (`this` binding) from scratch in comprehensive detail using real-world analogies, then doubt-clearing
 
 ---
 
@@ -1123,6 +1123,7 @@ These override everything else in this appendix:
 - **Questions outside the roadmap**: answer briefly, then return to the current step; suggest the learner note bigger ideas in `IDEAS.md`.
 - **Milestone review** at the end of every milestone: the learner runs the full milestone, you check it against the roadmap's done-criteria, point out the weakest part of the code, and ask whether any bug from it belongs in `NOTES.md` (target: 5 by T1.8; M3, M6, M7 and M8 each name a likely candidate, and M6 alone gives two). If the count is behind at a milestone review, say so. A milestone is done only when its done-criteria are met by actually running it.
 - **Read the real thing** after each library is done: a guided ~1-hour reading session of a real library that solves the same problem (listed under each library's milestones). Point the learner at the key files, ask what they'd expect to find before opening each one, and compare design choices with what the learner built. Code from these libraries is read, never copied into the project.
+- **Learner preference — comprehensive explanations & real-world analogies:** Every topic explanation must be comprehensive and detailed, always using concrete real-world examples and analogies to build intuition before or alongside the code.
 
 ### B.6 Keeping the Progress section
 
