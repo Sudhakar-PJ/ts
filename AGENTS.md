@@ -31,19 +31,19 @@
 
 ### Current position
 - Section:            T1.1 — JavaScript Execution Model
-- Item / step:        T1.1.3 (concept flow — reteach from scratch)
-- Flow step:          2 of 6 — explain it (comprehensive, detailed, real-world analogies)
-- File:               scratch/t1.1/t1.1.3-this-exercises.ts
-- Machine / OS:       Windows (Git Bash; company-managed Node)
-- Last updated:       2026-12-08
+- Item / step:        T1.1.4 — Prototypes & prototype chain (concept flow)
+- Flow step:          5 of 6 — doubt clearing (explained __proto__ vs .prototype; waiting for confirmation / "next")
+- File:               scratch/t1.1/t1.1.4-prototype-exercises.ts
+- Machine / OS:       Windows (PowerShell)
+- Last updated:       2026-12-10
 
 ### Completed
-- Topic items:        T1.0.1–T1.0.9, T1.1.1, T1.1.2
+- Topic items:        T1.0.1–T1.0.9, T1.1.1–T1.1.3
 - Milestones:         M0
 - Library steps:      —
 
 ### Open questions / doubts to revisit
-- Deep confusion on `this` binding — reteach `T1.1.3` from scratch in full detail with real-world analogies at the start of the next session.
+- Confirm at start of next session that the `__proto__` (instance → parent) vs `.prototype` (constructor → future instances' toolbox) distinction is 100% clear.
 
 ### Scores & notes
 - Event-loop quiz:    —
@@ -55,7 +55,7 @@
 - —
 
 ### Next up
-- Reteach T1.1.3 (`this` binding) from scratch in comprehensive detail using real-world analogies, then doubt-clearing
+- Confirm T1.1.4 (`__proto__` vs `.prototype`) doubt-clearing, then move to T1.1.5 (Classes)
 
 ---
 
