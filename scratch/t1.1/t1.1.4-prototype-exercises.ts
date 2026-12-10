@@ -61,3 +61,47 @@ console.log(eventsMetric.__proto__);
 console.log(Object.getPrototypeOf(eventsMetric));
 console.log(baseMetric.__proto__);
 console.log(Object.getPrototypeOf(baseMetric));
+
+// 5. `.prototype` on a constructor/class vs `[[Prototype]]` (`__proto__`) on instances
+class Tracker {
+  name: string;
+  count = 0;
+
+  constructor(name: string) {
+    this.name = name;
+  }
+
+  // Methods defined here are placed on `Tracker.prototype`, NOT copied onto each instance
+  increment(): void {
+    this.count += 1;
+  }
+}
+
+const t1 = new Tracker("stars");
+const t2 = new Tracker("forks");
+
+// `Tracker` (the factory) has `.prototype` — the shared toolbox holding `increment`
+console.log(
+  "5. increment lives on Tracker.prototype:",
+  Object.hasOwn(Tracker.prototype, "increment"),
+);
+console.log(
+  "5. increment is NOT an own property of t1:",
+  Object.hasOwn(t1, "increment"),
+);
+
+// Both instances' [[Prototype]] (`__proto__`) point to that exact same `Tracker.prototype` object
+console.log(
+  "5. getPrototypeOf(t1) === Tracker.prototype:",
+  Object.getPrototypeOf(t1) === Tracker.prototype,
+);
+console.log(
+  "5. getPrototypeOf(t2) === Tracker.prototype:",
+  Object.getPrototypeOf(t2) === Tracker.prototype,
+);
+
+// Both share the exact same function reference in memory
+console.log("5. same method reference:", t1.increment === t2.increment);
+
+// Plain instances do NOT have a `.prototype` property (`undefined`)
+console.log("5. 'prototype' in t1:", "prototype" in t1);
