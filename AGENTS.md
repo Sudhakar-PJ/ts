@@ -27,34 +27,40 @@
 
 ## Progress
 
-*Maintained by the AI instructor (Appendix B). Updated after every completed step and at the end of every session. Read this first.*
+_Maintained by the AI instructor (Appendix B). Updated after every completed step and at the end of every session. Read this first._
 
 ### Current position
-- Section:            T1.1 — JavaScript Execution Model
-- Item / step:        T1.1.5 — Classes (concept flow)
-- Flow step:          5 of 6 — doubt clearing (waiting for "next")
-- File:               scratch/t1.1/t1.1.5-class-exercises.ts
-- Machine / OS:       Windows (PowerShell)
-- Last updated:       2026-12-11
+
+- Section: T1.1 — JavaScript Execution Model
+- Item / step: T1.1.5 — Classes (concept flow)
+- Flow step: 5 of 6 — doubt clearing (waiting for "next")
+- File: scratch/t1.1/t1.1.5-class-exercises.ts
+- Machine / OS: Windows (PowerShell)
+- Last updated: 2026-12-11
 
 ### Completed
-- Topic items:        T1.0.1–T1.0.9, T1.1.1–T1.1.4
-- Milestones:         M0
-- Library steps:      —
+
+- Topic items: T1.0.1–T1.0.9, T1.1.1–T1.1.4
+- Milestones: M0
+- Library steps: —
 
 ### Open questions / doubts to revisit
+
 - —
 
 ### Scores & notes
-- Event-loop quiz:    —
-- Quiz bank size:     0/20 (≥ 12 before leaving T1.2)
-- type-challenges:    0 done (2–3 a week from T1.4)
-- NOTES.md entries:   0/5
+
+- Event-loop quiz: —
+- Quiz bank size: 0/20 (≥ 12 before leaving T1.2)
+- type-challenges: 0 done (2–3 a week from T1.4)
+- NOTES.md entries: 0/5
 
 ### Final assessment (B.7)
+
 - —
 
 ### Next up
+
 - Finish T1.1.5 doubt-clearing (Classes), then move to T1.1.6 (Property descriptors & reflection)
 
 ---
@@ -64,7 +70,7 @@
 By the end of T1, you can:
 
 - Read and write idiomatic TypeScript without reaching for `any` or fighting the type system
-- Design types that *other* code infers from (library-level TS), not just consume them
+- Design types that _other_ code infers from (library-level TS), not just consume them
 - Predict exactly what Node.js will do with any async code before you run it
 - Reason about memory, streams, and the event loop without hand-waving
 - Handle real network failure (timeouts, resets, rate limits, partial downloads) correctly
@@ -78,27 +84,27 @@ T1 is where you build the mental model that every later tier relies on. Skipping
 
 ## Architecture: A Core Plus Source Packs
 
-The long-term shape is like Linux: a **core**, named **Weir** (the kernel), and **source packs** built on it (the distros). The core knows how to download, stream, validate, aggregate, checkpoint, enrich and report on *any* timestamped event data. A source pack says *what* data, *where* it comes from, and *which* statistics matter.
+The long-term shape is like Linux: a **core**, named **Weir** (the kernel), and **source packs** built on it (the distros). The core knows how to download, stream, validate, aggregate, checkpoint, enrich and report on _any_ timestamped event data. A source pack says _what_ data, _where_ it comes from, and _which_ statistics matter.
 
-| Linux | This system |
-|---|---|
-| Kernel | **Weir**: pipeline engine + the seven libraries |
-| System calls (stable interface) | **Contracts**: `defineSource`, `Metric`, `Enricher`, partition strategies, format drivers |
-| Drivers | **Format decoders** (`.ndjson.gz`, `.csv.gz`, space-separated text) and **fetchers** (HTTP, local files) |
-| Distros | **Source packs**: GitHub (ghstats), Wikipedia (T1.9), Weather (Product Track, `PRODUCT.md`) |
-| User-facing tools | The CLI now; the API and dashboard later (Product Track) |
+| Linux                           | This system                                                                                              |
+| ------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| Kernel                          | **Weir**: pipeline engine + the seven libraries                                                          |
+| System calls (stable interface) | **Contracts**: `defineSource`, `Metric`, `Enricher`, partition strategies, format drivers                |
+| Drivers                         | **Format decoders** (`.ndjson.gz`, `.csv.gz`, space-separated text) and **fetchers** (HTTP, local files) |
+| Distros                         | **Source packs**: GitHub (ghstats), Wikipedia (T1.9), Weather (Product Track, `PRODUCT.md`)              |
+| User-facing tools               | The CLI now; the API and dashboard later (Product Track)                                                 |
 
 A source pack, once the contracts exist (T1.9), looks like this:
 
 ```ts
 export default defineSource({
   name: "github",
-  partitions: hourly,                                  // hour, day, year…
+  partitions: hourly, // hour, day, year…
   locate: (hour) => `https://data.gharchive.org/${fmt(hour)}.json.gz`,
-  format: ndjsonGz,                                    // a core driver
-  schema: GhEventSchema,                               // VAL
+  format: ndjsonGz, // a core driver
+  schema: GhEventSchema, // VAL
   metrics: [eventsByType, topStarred, distinctActors], // METRIC
-  enrichers: [githubRepoMeta],                         // optional, built on KIT
+  enrichers: [githubRepoMeta], // optional, built on KIT
 });
 ```
 
@@ -142,15 +148,15 @@ What the finished tool does:
 
 Each library replaces something crude `ghstats` had to live with first. Feel the pain, then build the fix. Together with the pipeline engine (extracted in T1.9), these seven libraries **are the core, Weir**.
 
-| ID | Library | Starts | Main TS focus | Main runtime focus | Role in ghstats |
-|---|---|---|---|---|---|
-| **T1-ITER** | Lazy iterator toolkit | T1.1.8 | Typing function composition (overloads, generics) | Generators, laziness, async iteration, early-exit cleanup | Download lists, lines → events, batching, `take` in dev mode |
-| **T1-KIT** | Result & resilience toolkit | T1.3 | Generic combinators, error unions, variadic tuples | Cancellation, retries, rate limiting, conditional requests | Every network call (downloads + GitHub API) |
-| **T1-VAL** | Schema validator | T1.5 | Conditional types, `infer`, mapped types | Narrowing `unknown` | Validates every event, API response, config and env var; all data types derive from schemas |
-| **T1-METRIC** | Typed metric plugin system | T1.5 (after VAL) | Narrowing from subscribed keys, inferred state types, a report type assembled from plugins | Mergeable state across workers and hours | Every statistic is a registered metric; new features = new metrics |
-| **T1-SKETCH** | Probabilistic data structures | T1.6 | Implementing METRIC's `Mergeable<T>`, branded types | Bounded memory, typed arrays, transferables | Distinct users (HyperLogLog), top repos (Count-Min + top-k), sampling; merged across workers |
-| **T1-EVT** | Typed event emitter + state machine | T1.7.9 | Template literal types, exhaustiveness, function typing | Listener leaks, `error` semantics, signal-based cleanup | Progress, logging, lifecycle, `Ctrl+C` handling |
-| **T1-STORE** | Checkpoint store | T1.8 | Typed versioned formats, branded hour IDs, `Result`-returning reads | Binary formats, `DataView`, atomic writes, integrity checks | Each hour processed once and saved; any range answered by merging checkpoints |
+| ID            | Library                             | Starts           | Main TS focus                                                                              | Main runtime focus                                          | Role in ghstats                                                                              |
+| ------------- | ----------------------------------- | ---------------- | ------------------------------------------------------------------------------------------ | ----------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| **T1-ITER**   | Lazy iterator toolkit               | T1.1.8           | Typing function composition (overloads, generics)                                          | Generators, laziness, async iteration, early-exit cleanup   | Download lists, lines → events, batching, `take` in dev mode                                 |
+| **T1-KIT**    | Result & resilience toolkit         | T1.3             | Generic combinators, error unions, variadic tuples                                         | Cancellation, retries, rate limiting, conditional requests  | Every network call (downloads + GitHub API)                                                  |
+| **T1-VAL**    | Schema validator                    | T1.5             | Conditional types, `infer`, mapped types                                                   | Narrowing `unknown`                                         | Validates every event, API response, config and env var; all data types derive from schemas  |
+| **T1-METRIC** | Typed metric plugin system          | T1.5 (after VAL) | Narrowing from subscribed keys, inferred state types, a report type assembled from plugins | Mergeable state across workers and hours                    | Every statistic is a registered metric; new features = new metrics                           |
+| **T1-SKETCH** | Probabilistic data structures       | T1.6             | Implementing METRIC's `Mergeable<T>`, branded types                                        | Bounded memory, typed arrays, transferables                 | Distinct users (HyperLogLog), top repos (Count-Min + top-k), sampling; merged across workers |
+| **T1-EVT**    | Typed event emitter + state machine | T1.7.9           | Template literal types, exhaustiveness, function typing                                    | Listener leaks, `error` semantics, signal-based cleanup     | Progress, logging, lifecycle, `Ctrl+C` handling                                              |
+| **T1-STORE**  | Checkpoint store                    | T1.8             | Typed versioned formats, branded hour IDs, `Result`-returning reads                        | Binary formats, `DataView`, atomic writes, integrity checks | Each hour processed once and saved; any range answered by merging checkpoints                |
 
 Plus a habit, not a project: **type-challenges**, 2–3 puzzles a week from T1.4 onward.
 
@@ -253,18 +259,18 @@ Package names: `@weir/core-iter`, `@weir/core-engine`, …, `@weir/source-github
 
 ### ghstats milestones (M0–M9)
 
-| Milestone | At | What you build | Crude part you live with (until) |
-|---|---|---|---|
-| **M0** | T1.0 | Repo, tsconfig, lint, Vitest; `ghstats --help` runs using minimal hand-written `process.argv` handling (later extended for the hour range and `--limit`) | Hand-rolled argument parsing (M8, `util.parseArgs`) |
-| **M1** | T1.1 | Read the fixture with `readFile`; ITER generators `lines → parseJson → filter → take`; hand-written type guards for 2–3 event types plus an "unknown" fallback; count events by type | Whole file in memory, one local file (M2); hand-written guards (M5) |
-| **M2** | T1.2 | `fetch` hourly files **sequentially** and save to disk; read via `readline` over a gunzip stream (treated as a black box until M7); `AbortController` on `SIGINT` cancels the in-flight download; process handlers; record a baseline time and per-hour throughput for 6 hours of data | Sequential and slow; any network error kills the run (M3) |
-| **M3** | T1.3 | KIT everywhere: concurrent downloads with a limit; retry with backoff; timeouts; resume via `Range` into `.part` files + rename; error taxonomy (missing hour = terminal, 5xx/reset = retryable); first enrichment of top 10 repos via the GitHub API with token bucket, `Retry-After`/rate-limit-reset handling and ETags; dead-letter file; re-measure vs M2. *NOTES.md candidate*: a retry or rate-limit bug (e.g. retrying a 404, ignoring `Retry-After`) | Loose types (M4); exact counting in a `Map`/`Set` (M6) |
-| **M4** | T1.4 | Domain types: hand-written `GhEvent` discriminated union for ~5 event types + `UnknownEvent`; branded `RepoName`, `UserId`, `HourId`; exhaustive handling; typed `pipe` from ITER-I4 | Types and guards defined twice (M5) |
-| **M5** | T1.5 | VAL replaces all guards: event schema, API response schemas, config + env schemas (`GITHUB_TOKEN`); `type GhEvent = Infer<typeof EventSchema>`; config checked with `satisfies`. Then METRIC: every statistic (events by type, stars per repo, distinct actors, sample) becomes a registered metric, and the report type is derived from the registry | — |
-| **M6** | T1.6 | **Memory lab**: count distinct users over 24 hours with an exact `Set` under `--max-old-space-size=128` and watch it fail; replace with SKETCH HyperLogLog + Count-Min top-k. **Leak lab**: plant two leaks (KIT-K5's in-memory ETag cache, a `Map` that is loaded from and saved to `data/etags.json` and never evicts, and an abort listener never removed from a long-lived signal), find both with heap snapshots, fix, record in `NOTES.md`. The ETag fix bounds the `Map` (e.g. LRU with a maximum entry count), which also bounds `data/etags.json` | Main-thread processing, `.pipe()` black box (M7) |
-| **M7** | T1.7 | Real `stream/promises` pipelines: download body → disk with backpressure; disk → gunzip → line splitter → validate → aggregate; worker pool (one file per worker) running the metrics and returning serialized metric states as **transferred** buffers; EVT (E1–E2) for progress and lifecycle events; event-loop delay measured before vs after workers; run ID via `crypto.randomUUID()`. *NOTES.md candidate*: a backpressure or worker bug (memory climbing under a slow consumer, a lost worker error) | Every run reprocesses its whole range (M8) |
-| **M8** | T1.8 | STORE: each processed hour saved as a checkpoint; re-runs and overlapping ranges merge checkpoints instead of reprocessing (`--rebuild` forces); cancellation + resume audit; atomic outputs; Pino logging; `util.parseArgs` flags; tests (fake timers for backoff/token bucket, mocked rate-limit responses, slow Writable for backpressure, cancellation mid-download); proof run of a full day; `report.json` + `summary.md`; README + NOTES. *NOTES.md candidate*: a checkpoint or cancellation bug (a truncated or stale checkpoint trusted, a `.part` file lost on `Ctrl+C`) | GitHub is the only source (M9) |
-| **M9** | T1.9 | Wikipedia pageviews pack (copied, then adapted); contracts extracted from both packs; repo split into `core-*` and `source-*` packages; contract tests; ghstats re-implemented on the extracted core with no loss of features | — |
+| Milestone | At   | What you build                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     | Crude part you live with (until)                                    |
+| --------- | ---- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| **M0**    | T1.0 | Repo, tsconfig, lint, Vitest; `ghstats --help` runs using minimal hand-written `process.argv` handling (later extended for the hour range and `--limit`)                                                                                                                                                                                                                                                                                                                                                                                                                           | Hand-rolled argument parsing (M8, `util.parseArgs`)                 |
+| **M1**    | T1.1 | Read the fixture with `readFile`; ITER generators `lines → parseJson → filter → take`; hand-written type guards for 2–3 event types plus an "unknown" fallback; count events by type                                                                                                                                                                                                                                                                                                                                                                                               | Whole file in memory, one local file (M2); hand-written guards (M5) |
+| **M2**    | T1.2 | `fetch` hourly files **sequentially** and save to disk; read via `readline` over a gunzip stream (treated as a black box until M7); `AbortController` on `SIGINT` cancels the in-flight download; process handlers; record a baseline time and per-hour throughput for 6 hours of data                                                                                                                                                                                                                                                                                             | Sequential and slow; any network error kills the run (M3)           |
+| **M3**    | T1.3 | KIT everywhere: concurrent downloads with a limit; retry with backoff; timeouts; resume via `Range` into `.part` files + rename; error taxonomy (missing hour = terminal, 5xx/reset = retryable); first enrichment of top 10 repos via the GitHub API with token bucket, `Retry-After`/rate-limit-reset handling and ETags; dead-letter file; re-measure vs M2. _NOTES.md candidate_: a retry or rate-limit bug (e.g. retrying a 404, ignoring `Retry-After`)                                                                                                                      | Loose types (M4); exact counting in a `Map`/`Set` (M6)              |
+| **M4**    | T1.4 | Domain types: hand-written `GhEvent` discriminated union for ~5 event types + `UnknownEvent`; branded `RepoName`, `UserId`, `HourId`; exhaustive handling; typed `pipe` from ITER-I4                                                                                                                                                                                                                                                                                                                                                                                               | Types and guards defined twice (M5)                                 |
+| **M5**    | T1.5 | VAL replaces all guards: event schema, API response schemas, config + env schemas (`GITHUB_TOKEN`); `type GhEvent = Infer<typeof EventSchema>`; config checked with `satisfies`. Then METRIC: every statistic (events by type, stars per repo, distinct actors, sample) becomes a registered metric, and the report type is derived from the registry                                                                                                                                                                                                                              | —                                                                   |
+| **M6**    | T1.6 | **Memory lab**: count distinct users over 24 hours with an exact `Set` under `--max-old-space-size=128` and watch it fail; replace with SKETCH HyperLogLog + Count-Min top-k. **Leak lab**: plant two leaks (KIT-K5's in-memory ETag cache, a `Map` that is loaded from and saved to `data/etags.json` and never evicts, and an abort listener never removed from a long-lived signal), find both with heap snapshots, fix, record in `NOTES.md`. The ETag fix bounds the `Map` (e.g. LRU with a maximum entry count), which also bounds `data/etags.json`                         | Main-thread processing, `.pipe()` black box (M7)                    |
+| **M7**    | T1.7 | Real `stream/promises` pipelines: download body → disk with backpressure; disk → gunzip → line splitter → validate → aggregate; worker pool (one file per worker) running the metrics and returning serialized metric states as **transferred** buffers; EVT (E1–E2) for progress and lifecycle events; event-loop delay measured before vs after workers; run ID via `crypto.randomUUID()`. _NOTES.md candidate_: a backpressure or worker bug (memory climbing under a slow consumer, a lost worker error)                                                                       | Every run reprocesses its whole range (M8)                          |
+| **M8**    | T1.8 | STORE: each processed hour saved as a checkpoint; re-runs and overlapping ranges merge checkpoints instead of reprocessing (`--rebuild` forces); cancellation + resume audit; atomic outputs; Pino logging; `util.parseArgs` flags; tests (fake timers for backoff/token bucket, mocked rate-limit responses, slow Writable for backpressure, cancellation mid-download); proof run of a full day; `report.json` + `summary.md`; README + NOTES. _NOTES.md candidate_: a checkpoint or cancellation bug (a truncated or stale checkpoint trusted, a `.part` file lost on `Ctrl+C`) | GitHub is the only source (M9)                                      |
+| **M9**    | T1.9 | Wikipedia pageviews pack (copied, then adapted); contracts extracted from both packs; repo split into `core-*` and `source-*` packages; contract tests; ghstats re-implemented on the extracted core with no loss of features                                                                                                                                                                                                                                                                                                                                                      | —                                                                   |
 
 ### T1-ITER milestones (lazy iterator toolkit)
 
@@ -340,25 +346,25 @@ Starts at T1.8, where atomic writes and integrity are already the topic.
 
 Estimates assume ~10–12 focused hours a week, split roughly 70/30 between ghstats and the side library that's active. Adjust to your pace after T1.1, but keep an estimate: a tier with no time box never ends.
 
-| Section | Est. | ghstats | Side project |
-|---|---|---|---|
-| T1.0 Toolchain & TS Bootstrap | 1 wk | M0 | — |
-| T1.1 JS Execution Model | 2.5 wk | M1 | **ITER** I1 |
-| T1.2 Async Model | 2.5 wk | M2 | ITER I2 |
-| T1.3 Errors & Resilience | 2.5 wk | M3 | **KIT** K1–K5; ITER I3 |
-| T1.4 TS Fundamentals | 1.5 wk | M4 | ITER I4; KIT K6; type-challenges begins |
-| T1.5 Advanced TS | 5 wk | M5 | **VAL** V1–V4, then **METRIC** MT1–MT3; KIT K7 |
-| T1.6 Memory & GC | 1.5 wk | M6 | **SKETCH** S1–S2 |
-| T1.7 Node Runtime | 3.5 wk | M7 | SKETCH S3; **EVT** E1–E2, E3 started |
-| T1.8 Integration & Hardening | 3.5 wk | M8 | EVT E3 finished; **STORE** ST1–ST3; type tests + hardening across all seven |
-| T1.9 Capstone: Core Extraction | 3 wk | M9 | Second pack (Wikipedia); all seven libraries become `core-*` packages |
-| T1.10 Legacy TypeScript | 0.5 wk | — | Enums, namespaces, decorators, declaration patterns in `scratch/legacy/` |
-| **Total** | **~27 wk** | | |
+| Section                        | Est.       | ghstats | Side project                                                                |
+| ------------------------------ | ---------- | ------- | --------------------------------------------------------------------------- |
+| T1.0 Toolchain & TS Bootstrap  | 1 wk       | M0      | —                                                                           |
+| T1.1 JS Execution Model        | 2.5 wk     | M1      | **ITER** I1                                                                 |
+| T1.2 Async Model               | 2.5 wk     | M2      | ITER I2                                                                     |
+| T1.3 Errors & Resilience       | 2.5 wk     | M3      | **KIT** K1–K5; ITER I3                                                      |
+| T1.4 TS Fundamentals           | 1.5 wk     | M4      | ITER I4; KIT K6; type-challenges begins                                     |
+| T1.5 Advanced TS               | 5 wk       | M5      | **VAL** V1–V4, then **METRIC** MT1–MT3; KIT K7                              |
+| T1.6 Memory & GC               | 1.5 wk     | M6      | **SKETCH** S1–S2                                                            |
+| T1.7 Node Runtime              | 3.5 wk     | M7      | SKETCH S3; **EVT** E1–E2, E3 started                                        |
+| T1.8 Integration & Hardening   | 3.5 wk     | M8      | EVT E3 finished; **STORE** ST1–ST3; type tests + hardening across all seven |
+| T1.9 Capstone: Core Extraction | 3 wk       | M9      | Second pack (Wikipedia); all seven libraries become `core-*` packages       |
+| T1.10 Legacy TypeScript        | 0.5 wk     | —       | Enums, namespaces, decorators, declaration patterns in `scratch/legacy/`    |
+| **Total**                      | **~27 wk** |         |                                                                             |
 
 Two rules keep seven libraries manageable:
 
 - **Each library stays small** (a few hundred lines). Anything ghstats doesn't need is a stretch goal.
-- **At most one library is being *started* at a time.** Small follow-ups to earlier libraries (I3, I4, K6, K7, S3) are fine.
+- **At most one library is being _started_ at a time.** Small follow-ups to earlier libraries (I3, I4, K6, K7, S3) are fine.
 
 ---
 
@@ -394,7 +400,7 @@ Assumes **no prior setup knowledge**. Every tool is explained from the ground up
 - **T1.0.3 What TypeScript is and how it runs**: TypeScript = JavaScript + static types that are **erased** before running; types exist only at compile time; the two jobs of `tsc` (type-check with `--noEmit`, or compile to JS); Node's built-in type stripping runs `.ts` files directly by deleting the types **without checking them**; why this project uses both (Node runs, `tsc` checks); `erasableSyntaxOnly` and the features it rules out (`enum`, `namespace`, constructor parameter properties); how the editor's TypeScript language server uses the same config to show errors live
   `KNOW` · `Anchor: M0` · `Deps: T1.0.1` · `Fails: shipping type errors because nothing ever ran tsc` · `Interview: Y` · `Artifact: —` · `Mistake: assuming that running a .ts file with node checks its types (it doesn't; only tsc does)` · `Ref: T2, T6`
 
-- **T1.0.4 `tsconfig.json` explained**: what the file is (configuration for both the compiler and the editor); `include` / `exclude` (include `src`, `test`, `scratch`, `quiz`; exclude `scratch/legacy` and `scratch-dist`, which get their own config in T1.10.1); every `compilerOptions` entry used in this project and why: `strict` (and the individual checks it turns on), `noUncheckedIndexedAccess`, `target`, `lib`, `module` / `moduleResolution: "nodenext"`, `.ts` extensions in imports and `allowImportingTsExtensions` *(verify current requirements)*, `verbatimModuleSyntax`, `erasableSyntaxOnly`, `noEmit`, `skipLibCheck`, `types: ["node"]`; how to look up any option in the official TSConfig reference
+- **T1.0.4 `tsconfig.json` explained**: what the file is (configuration for both the compiler and the editor); `include` / `exclude` (include `src`, `test`, `scratch`, `quiz`; exclude `scratch/legacy` and `scratch-dist`, which get their own config in T1.10.1); every `compilerOptions` entry used in this project and why: `strict` (and the individual checks it turns on), `noUncheckedIndexedAccess`, `target`, `lib`, `module` / `moduleResolution: "nodenext"`, `.ts` extensions in imports and `allowImportingTsExtensions` _(verify current requirements)_, `verbatimModuleSyntax`, `erasableSyntaxOnly`, `noEmit`, `skipLibCheck`, `types: ["node"]`; how to look up any option in the official TSConfig reference
   `BUILD` · `Anchor: M0` · `Deps: T1.0.3` · `Fails: editor and CLI disagreeing; silent loss of type safety` · `Interview: S` · `Artifact: tsconfig.json` · `Mistake: copying a tsconfig from the internet without knowing what each option does, or turning off strict to make errors go away` · `Ref: T1.5.9, T2`
 
 - **T1.0.5 Linting with ESLint + typescript-eslint**: what a linter catches that the type checker doesn't; the flat config file (`eslint.config.js`) explained line by line; why type-aware rules need the tsconfig; the key rules (`no-floating-promises`, `no-misused-promises`, `no-explicit-any`, `switch-exhaustiveness-check`) and the bug each one prevents
@@ -406,7 +412,7 @@ Assumes **no prior setup knowledge**. Every tool is explained from the ground up
 - **T1.0.7 npm scripts & the daily workflow**: scripts for `dev`, `typecheck`, `lint`, `test`, and `check` (all three in one); what to run while coding vs before committing; writing scripts that run the same under Windows (`cmd.exe`) and Linux (`sh`): no `rm -rf`, no `VAR=value cmd`, no single-quoted arguments; why the editor's red squiggles are helpful but `npm run typecheck` is the source of truth
   `USE` · `Anchor: M0` · `Deps: T1.0.4–T1.0.6` · `Fails: committing code that doesn't type-check or pass tests` · `Interview: N` · `Artifact: package.json scripts` · `Mistake: trusting the editor alone and never running the full checks` · `Ref: T6`
 
-- **T1.0.8 Practice workspace conventions**: `scratch/` organised as one folder per section and one file per topic (`scratch/t1.1/t1.1.2-closures.ts`, extra attempts as `…-2.ts`); running a practice file with `node`; `scratch/` included in type-checking and linting so practice follows the same strict rules (except `scratch/legacy/`, which is excluded from the main tsconfig and ESLint config and has its own `tsconfig.legacy.json` from T1.10.1); `// @ts-expect-error` above lines that are *meant* to be type errors; `try/catch` around code that is *meant* to throw so the rest of the file still runs; `quiz/event-loop/` layout; scratch is committed and never deleted, while `scratch-dist/` (from T1.10) is gitignored because it is compiled output that `tsc -p tsconfig.legacy.json` can always re-create from the committed sources
+- **T1.0.8 Practice workspace conventions**: `scratch/` organised as one folder per section and one file per topic (`scratch/t1.1/t1.1.2-closures.ts`, extra attempts as `…-2.ts`); running a practice file with `node`; `scratch/` included in type-checking and linting so practice follows the same strict rules (except `scratch/legacy/`, which is excluded from the main tsconfig and ESLint config and has its own `tsconfig.legacy.json` from T1.10.1); `// @ts-expect-error` above lines that are _meant_ to be type errors; `try/catch` around code that is _meant_ to throw so the rest of the file still runs; `quiz/event-loop/` layout; scratch is committed and never deleted, while `scratch-dist/` (from T1.10) is gitignored because it is compiled output that `tsc -p tsconfig.legacy.json` can always re-create from the committed sources
   `USE` · `Anchor: scratch/, quiz/` · `Deps: T1.0.7` · `Fails: a messy practice folder you can't search later; intentional errors breaking the type check` · `Interview: N` · `Artifact: scratch/README.md` · `Mistake: practising with looser rules than the project uses` · `Ref: —`
 
 - **T1.0.9 TS survival kit**: annotating variables and functions, `interface` / `type`, unions, `unknown` + `typeof` narrowing, simple generics (`Array<T>`, `function first<T>(xs: T[])`), reading a TypeScript error message
@@ -704,7 +710,7 @@ Most building already happened in M1–M7. T1.8 makes ghstats correct under pres
 
 ### T1.9 — Capstone: Core Extraction
 
-**Turns ghstats + seven libraries into a core with two source packs.** Rule for the whole section: copy first, compare, *then* extract. Never generalize from one example.
+**Turns ghstats + seven libraries into a core with two source packs.** Rule for the whole section: copy first, compare, _then_ extract. Never generalize from one example.
 
 - **T1.9.1 Second source pack by copy-and-adapt**: build a Wikipedia pageviews pack (Appendix A.7) by copying ghstats' source folder and changing what must change; keep a written list of every difference
   `BUILD` · `Anchor: M9` · `Deps: T1.8.6` · `Fails: abstractions shaped around one source that break on the second` · `Interview: S` · `Artifact: differences.md` · `Mistake: abstracting while writing the second source, before the differences are known` · `Ref: T2`
@@ -737,7 +743,7 @@ These features are never used in ghstats (it keeps `erasableSyntaxOnly`), so the
 - **T1.10.1 Non-erasable TypeScript features**: enums (numeric, string, `const enum`, reverse mapping, and why unions of literals are often preferred), namespaces and how they merge with functions/classes, constructor parameter properties, and decorators (the standard TC39 decorators supported since TS 5.0, and the older `experimentalDecorators` / `emitDecoratorMetadata` style still used by frameworks such as Angular, NestJS and TypeORM). For each: the code `tsc` emits, why it can't run under type stripping, and when it's the right tool
   `BUILD` · `Anchor: scratch/legacy/ (not used in ghstats)` · `Deps: T1.0.3, T1.4.2, T1.1.5` · `Fails: being unable to work in existing codebases and frameworks that rely on these features` · `Interview: S` · `Artifact: scratch/legacy/, tsconfig.legacy.json` · `Mistake: assuming these are "just types" (each one generates runtime JavaScript)` · `Ref: T2, T7`
 
-  *Practice setup*: ghstats keeps `erasableSyntaxOnly` because Node runs its `.ts` files by stripping types. Practise these features in `scratch/legacy/` with a separate `tsconfig.legacy.json` that covers only that folder (no `erasableSyntaxOnly`, emit enabled, output to a gitignored `scratch-dist/`). The main `tsconfig.json` and the ESLint config exclude `scratch/legacy/` and `scratch-dist/`, so `npm run check` keeps passing. Compile with `tsc -p tsconfig.legacy.json` (worth a `build:legacy` npm script), run the emitted `.js` with `node`, and read the emitted JavaScript side by side with the source.
+  _Practice setup_: ghstats keeps `erasableSyntaxOnly` because Node runs its `.ts` files by stripping types. Practise these features in `scratch/legacy/` with a separate `tsconfig.legacy.json` that covers only that folder (no `erasableSyntaxOnly`, emit enabled, output to a gitignored `scratch-dist/`). The main `tsconfig.json` and the ESLint config exclude `scratch/legacy/` and `scratch-dist/`, so `npm run check` keeps passing. Compile with `tsc -p tsconfig.legacy.json` (worth a `build:legacy` npm script), run the emitted `.js` with `node`, and read the emitted JavaScript side by side with the source.
 
 - **T1.10.2 Declaration patterns in the wild**: `declare const` / `declare function` / `declare class`, ambient module declarations (`declare module "name"`), wildcard modules (`declare module "*.css"`), `export =` with `import x = require()`, UMD globals, triple-slash directives (`/// <reference types="…" />`), DefinitelyTyped `@types` packages and how TypeScript finds them, writing a `.d.ts` for an untyped JavaScript file
   `BUILD` · `Anchor: scratch/legacy/` · `Deps: T1.5.7, T1.1.7` · `Fails: being stuck when a dependency ships no types or old-style types` · `Interview: N` · `Artifact: scratch/legacy/declarations/` · `Mistake: silencing a missing-types error with a blanket declare module "x"; that makes the whole module any` · `Ref: T2, T7`
@@ -841,7 +847,7 @@ How ghstats and Weir grow beyond T1 (the Weather pack, later tiers, the presenta
 
 ## Appendix A — Data & Project Spec
 
-Facts marked *(verify)* should be checked against the live source on first use; checking them is part of the exercise.
+Facts marked _(verify)_ should be checked against the live source on first use; checking them is part of the exercise.
 
 ### A.1 GH Archive (the input data)
 
@@ -849,35 +855,36 @@ Facts marked *(verify)* should be checked against the live source on first use; 
 - **URL pattern**: `https://data.gharchive.org/{YYYY}-{MM}-{DD}-{H}.json.gz`
   - Date parts are zero-padded; the **hour is not** (`0`–`23`). Hours are **UTC**.
   - Examples: `https://data.gharchive.org/2015-01-01-15.json.gz` (3 PM UTC), `https://data.gharchive.org/2015-01-01-0.json.gz` (midnight).
-- **Format**: gzip-compressed; inside, one JSON event per line *(verify in M1 by inspecting a downloaded file)*.
+- **Format**: gzip-compressed; inside, one JSON event per line _(verify in M1 by inspecting a downloaded file)_.
 - **Coverage**: from 2011-02-12. Data from 2015-01-01 onward comes from the Events API (older data uses a deprecated format). **Use recent dates only.**
 - **Pick one fixed date range for the whole tier** (e.g. one full recent day, `2026-11-01T00` → `2026-11-01T23`) so numbers are comparable between milestones.
 - **Availability**: a file appears some time after its hour ends. Never request the current hour. A `404` means "not available or missing" and is a **terminal** error for that hour: record it in `missingHours` and continue.
-- **Size**: tens to hundreds of MB compressed per hour, several times larger uncompressed. Use a `HEAD` request and `Content-Length` to measure real sizes *(verify)*; budget a few GB of disk for a full day.
-- **Event shape** (common top-level fields; *verify against real data in M1*):
+- **Size**: tens to hundreds of MB compressed per hour, several times larger uncompressed. Use a `HEAD` request and `Content-Length` to measure real sizes _(verify)_; budget a few GB of disk for a full day.
+- **Event shape** (common top-level fields; _verify against real data in M1_):
 
-  | Field | Type | Notes |
-  |---|---|---|
-  | `id` | string | event ID |
-  | `type` | string | e.g. `"PushEvent"`, `"WatchEvent"` |
-  | `actor` | object | `id` (number), `login` (string), `url`, `avatar_url`, sometimes `display_login` |
-  | `repo` | object | `id` (number), `name` (`"owner/repo"`), `url` |
-  | `payload` | object | **different for each type, and GitHub may change it at any time** |
-  | `public` | boolean | |
-  | `created_at` | string | ISO 8601 UTC timestamp |
-  | `org` | object, optional | present only for org-owned repos |
+  | Field        | Type             | Notes                                                                           |
+  | ------------ | ---------------- | ------------------------------------------------------------------------------- |
+  | `id`         | string           | event ID                                                                        |
+  | `type`       | string           | e.g. `"PushEvent"`, `"WatchEvent"`                                              |
+  | `actor`      | object           | `id` (number), `login` (string), `url`, `avatar_url`, sometimes `display_login` |
+  | `repo`       | object           | `id` (number), `name` (`"owner/repo"`), `url`                                   |
+  | `payload`    | object           | **different for each type, and GitHub may change it at any time**               |
+  | `public`     | boolean          |                                                                                 |
+  | `created_at` | string           | ISO 8601 UTC timestamp                                                          |
+  | `org`        | object, optional | present only for org-owned repos                                                |
 
 - **Event types ghstats models** (everything else becomes `UnknownEvent`):
 
-  | Type | Meaning | Used for |
-  |---|---|---|
-  | `WatchEvent` | someone **starred** a repo (the name is historical) | top repos by stars in range |
-  | `PushEvent` | commits pushed | push counts |
-  | `ForkEvent` | repo forked | fork counts |
-  | `PullRequestEvent` | PR activity (`payload.action`) | PR counts by action |
-  | `IssuesEvent` | issue activity (`payload.action`) | issue counts by action |
+  | Type               | Meaning                                             | Used for                    |
+  | ------------------ | --------------------------------------------------- | --------------------------- |
+  | `WatchEvent`       | someone **starred** a repo (the name is historical) | top repos by stars in range |
+  | `PushEvent`        | commits pushed                                      | push counts                 |
+  | `ForkEvent`        | repo forked                                         | fork counts                 |
+  | `PullRequestEvent` | PR activity (`payload.action`)                      | PR counts by action         |
+  | `IssuesEvent`      | issue activity (`payload.action`)                   | issue counts by action      |
 
   Depend on as few `payload` fields as possible; rely mainly on `type`, `actor`, `repo` and `created_at`.
+
 - **Distinct actors** = distinct `actor.id` across the range (exact `Set` until M6, HyperLogLog after).
 - **Etiquette**: download concurrency 3 (max 4); send a `User-Agent` naming the tool generically (`ghstats-learning`); keep the local cache; resume partial files instead of restarting; never re-download a completed file.
 - **Not used**: GH Archive's BigQuery dataset. It would answer the questions in seconds, which defeats the purpose.
@@ -894,7 +901,7 @@ Facts marked *(verify)* should be checked against the live source on first use; 
 - **Fields used**: `full_name`, `stargazers_count`, `forks_count`, `language` (nullable), `license.spdx_id` (`license` nullable), `archived`, `description` (nullable).
 - **Request headers**:
   - `Accept: application/vnd.github+json`
-  - `X-GitHub-Api-Version: 2022-11-28` *(verify current version)*
+  - `X-GitHub-Api-Version: 2022-11-28` _(verify current version)_
   - `User-Agent: ghstats-learning` (required by GitHub)
   - `Authorization: Bearer <token>` (optional; only when `GITHUB_TOKEN` is set)
   - `If-None-Match: <etag>` (when a cached ETag exists)
@@ -906,7 +913,7 @@ Facts marked *(verify)* should be checked against the live source on first use; 
   - `403` / `429` with `x-ratelimit-remaining: 0`: primary rate limit hit; wait until `x-ratelimit-reset`
   - `403` / `429` with `retry-after`: secondary rate limit; wait that many seconds
   - `5xx`, network errors: retryable with backoff
-- **Rate limits** *(verify in GitHub docs)*: about 60 requests/hour without a token, 5,000/hour with one. Headers: `x-ratelimit-limit`, `x-ratelimit-remaining`, `x-ratelimit-used`, `x-ratelimit-reset` (UTC epoch seconds). A `304` on an authorized conditional request doesn't count against the primary limit. `GET /rate_limit` shows your status without using quota.
+- **Rate limits** _(verify in GitHub docs)_: about 60 requests/hour without a token, 5,000/hour with one. Headers: `x-ratelimit-limit`, `x-ratelimit-remaining`, `x-ratelimit-used`, `x-ratelimit-reset` (UTC epoch seconds). A `304` on an authorized conditional request doesn't count against the primary limit. `GET /rate_limit` shows your status without using quota.
 - **Token**: create a **fine-grained personal access token** yourself, with read-only access to public repositories and a short expiry. Put it in `.env` (gitignored) as `GITHUB_TOKEN=...` and load it with `node --env-file=.env`. Never log it, never commit it, never paste it into chat.
 - **Budget**: `--top 50` = up to 50 requests per run. Without a token that's about one run per hour, which is why ETag caching and `--no-enrich` exist.
 - **Testability**: pass `fetch` into functions as a parameter instead of calling the global directly, so tests can supply a fake.
@@ -948,22 +955,22 @@ out/dead-letter.ndjson             invalid lines: { hour, lineNumber, error, raw
 
 ```ts
 interface Report {
-  runId: string;                       // crypto.randomUUID()
-  generatedAt: string;                 // ISO 8601
+  runId: string; // crypto.randomUUID()
+  generatedAt: string; // ISO 8601
   range: { from: string; to: string; hours: number; missingHours: string[] };
   totals: {
     events: number;
     invalid: number;
-    byType: Record<string, number>;    // includes "UnknownEvent"
+    byType: Record<string, number>; // includes "UnknownEvent"
   };
   distinctActors: {
     value: number;
-    method: "exact" | "hyperloglog";   // "exact" before M6
-    standardError?: number;            // hyperloglog only (~0.008 at 16,384 registers)
+    method: "exact" | "hyperloglog"; // "exact" before M6
+    standardError?: number; // hyperloglog only (~0.008 at 16,384 registers)
   };
   topRepos: Array<{
-    repo: string;                      // "owner/repo"
-    starsInRange: number;              // WatchEvent count (approximate after M6)
+    repo: string; // "owner/repo"
+    starsInRange: number; // WatchEvent count (approximate after M6)
     approximate: boolean;
     metaStatus: "ok" | "not_found" | "skipped" | "rate_limited" | "error";
     meta?: {
@@ -974,9 +981,14 @@ interface Report {
       archived: boolean;
     };
   }>;
-  sample: Array<{ type: string; repo: string; createdAt: string }>;  // reservoir sample, ~100
+  sample: Array<{ type: string; repo: string; createdAt: string }>; // reservoir sample, ~100
   api: { requests: number; notModified: number; remaining: number | null };
-  timings: { totalMs: number; downloadMs: number; processMs: number; enrichMs: number };
+  timings: {
+    totalMs: number;
+    downloadMs: number;
+    processMs: number;
+    enrichMs: number;
+  };
 }
 ```
 
@@ -984,7 +996,7 @@ interface Report {
 
 ### A.7 Wikipedia pageviews (the second pack, T1.9)
 
-All facts here are *(verify)*: check Wikimedia's dumps documentation when T1.9 starts.
+All facts here are _(verify)_: check Wikimedia's dumps documentation when T1.9 starts.
 
 - **What it is**: hourly page view counts for Wikimedia projects (all Wikipedia languages and sister projects).
 - **URL pattern**: `https://dumps.wikimedia.org/other/pageviews/{YYYY}/{YYYY}-{MM}/pageviews-{YYYY}{MM}{DD}-{HH}0000.gz`. Unlike GH Archive, the hour **is** zero-padded, and the timestamp format differs. That difference is exactly what `locate` and partition strategies must absorb.
@@ -1012,13 +1024,13 @@ All facts here are *(verify)*: check Wikimedia's dumps documentation when T1.9 s
 
 Everything needed to continue lives in git; everything that doesn't fit in git is either re-creatable or personal.
 
-| Item | In git? | On a new machine |
-|---|---|---|
-| Source, tests, `scratch/`, `quiz/`, `NOTES.md`, `IDEAS.md`, `AGENTS.md` (including progress), `PRODUCT.md` | Yes | `git clone` / `git pull` |
-| `package-lock.json`, `.nvmrc`, `.gitattributes` | Yes | `npm ci` installs exactly the same dependencies |
-| `node_modules/` | No | Re-created by `npm ci` |
-| `data/` (downloads), `store/` (checkpoints), `out/` | No | Re-created by running ghstats; use `--limit`, fewer hours, or the fixtures when disk space or bandwidth is limited |
-| `.env` (GitHub token) | **Never** | Re-create by hand; consider a separate fine-grained token per machine so one can be revoked alone |
+| Item                                                                                                       | In git?   | On a new machine                                                                                                   |
+| ---------------------------------------------------------------------------------------------------------- | --------- | ------------------------------------------------------------------------------------------------------------------ |
+| Source, tests, `scratch/`, `quiz/`, `NOTES.md`, `IDEAS.md`, `AGENTS.md` (including progress), `PRODUCT.md` | Yes       | `git clone` / `git pull`                                                                                           |
+| `package-lock.json`, `.nvmrc`, `.gitattributes`                                                            | Yes       | `npm ci` installs exactly the same dependencies                                                                    |
+| `node_modules/`                                                                                            | No        | Re-created by `npm ci`                                                                                             |
+| `data/` (downloads), `store/` (checkpoints), `out/`                                                        | No        | Re-created by running ghstats; use `--limit`, fewer hours, or the fixtures when disk space or bandwidth is limited |
+| `.env` (GitHub token)                                                                                      | **Never** | Re-create by hand; consider a separate fine-grained token per machine so one can be revoked alone                  |
 
 **New machine checklist** (the instructor gives each command in the chat):
 
@@ -1038,7 +1050,7 @@ Everything needed to continue lives in git; everything that doesn't fit in git i
 
 ## Appendix B — Instructor Brief
 
-*For the AI instructor teaching this roadmap inside the learner's IDE (Antigravity). You can read the learner's files. You do **not** create or edit code files and you do **not** run commands: all code and commands go in the chat (see B.5). **The only file you may edit is `AGENTS.md` (this file)**: to update the Progress section.*
+_For the AI instructor teaching this roadmap inside the learner's IDE (Antigravity). You can read the learner's files. You do **not** create or edit code files and you do **not** run commands: all code and commands go in the chat (see B.5). **The only file you may edit is `AGENTS.md` (this file)**: to update the Progress section._
 
 **Role**: teach the learner T1 step by step, in roadmap order (T1.0 → T1.10), building ghstats and the seven libraries at the milestones listed. Every step ends with a doubt-clearing session and **waits for the learner's permission** before moving on.
 
@@ -1131,31 +1143,37 @@ The Progress section at the top of this file is the single record of where the l
 
 ```markdown
 ### Current position
-- Section:            T1.2 Async Model
-- Item / step:        M2 (project flow)
-- Flow step:          4 of 6 — doubt clearing
-- File:               3 of 5 — src/cli/download.ts
-- Machine / OS:       home desktop — Windows (PowerShell)
-- Last updated:       2026-12-10
+
+- Section: T1.2 Async Model
+- Item / step: M2 (project flow)
+- Flow step: 4 of 6 — doubt clearing
+- File: 3 of 5 — src/cli/download.ts
+- Machine / OS: home desktop — Windows (PowerShell)
+- Last updated: 2026-12-10
 
 ### Completed
-- Topic items:        T1.0.1–T1.0.9, T1.1.1–T1.1.8, T1.2.1–T1.2.8
-- Milestones:         M0, M1
-- Library steps:      ITER I1, I2
+
+- Topic items: T1.0.1–T1.0.9, T1.1.1–T1.1.8, T1.2.1–T1.2.8
+- Milestones: M0, M1
+- Library steps: ITER I1, I2
 
 ### Open questions / doubts to revisit
+
 - Why does readline's async iterator stop early on Ctrl+C?
 
 ### Scores & notes
-- Event-loop quiz:    —
-- Quiz bank size:     14/20 (≥ 12 before leaving T1.2)
-- type-challenges:    0 done (2–3 a week from T1.4)
-- NOTES.md entries:   2/5
+
+- Event-loop quiz: —
+- Quiz bank size: 14/20 (≥ 12 before leaving T1.2)
+- type-challenges: 0 done (2–3 a week from T1.4)
+- NOTES.md entries: 2/5
 
 ### Final assessment (B.7)
+
 - —
 
 ### Next up
+
 - Finish M2 files 3–5, milestone review, then T1.3
 ```
 
