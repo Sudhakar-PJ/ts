@@ -31,19 +31,19 @@
 
 ### Current position
 - Section:            T1.1 — JavaScript Execution Model
-- Item / step:        T1.1.4 — Prototypes & prototype chain (concept flow)
-- Flow step:          5 of 6 — doubt clearing (explained __proto__ vs .prototype; waiting for confirmation / "next")
-- File:               scratch/t1.1/t1.1.4-prototype-exercises.ts
+- Item / step:        T1.1.5 — Classes (concept flow)
+- Flow step:          5 of 6 — doubt clearing (waiting for "next")
+- File:               scratch/t1.1/t1.1.5-class-exercises.ts
 - Machine / OS:       Windows (PowerShell)
-- Last updated:       2026-12-10
+- Last updated:       2026-12-11
 
 ### Completed
-- Topic items:        T1.0.1–T1.0.9, T1.1.1–T1.1.3
+- Topic items:        T1.0.1–T1.0.9, T1.1.1–T1.1.4
 - Milestones:         M0
 - Library steps:      —
 
 ### Open questions / doubts to revisit
-- Confirm at start of next session that the `__proto__` (instance → parent) vs `.prototype` (constructor → future instances' toolbox) distinction is 100% clear.
+- —
 
 ### Scores & notes
 - Event-loop quiz:    —
@@ -55,7 +55,7 @@
 - —
 
 ### Next up
-- Confirm T1.1.4 (`__proto__` vs `.prototype`) doubt-clearing, then move to T1.1.5 (Classes)
+- Finish T1.1.5 doubt-clearing (Classes), then move to T1.1.6 (Property descriptors & reflection)
 
 ---
 
