@@ -32,15 +32,15 @@ _Maintained by the AI instructor (Appendix B). Updated after every completed ste
 ### Current position
 
 - Section: T1.1 — JavaScript Execution Model
-- Item / step: T1.1.5 — Classes (concept flow)
-- Flow step: 5 of 6 — doubt clearing (waiting for "next")
-- File: scratch/t1.1/t1.1.5-class-exercises.ts
-- Machine / OS: Windows (PowerShell)
-- Last updated: 2026-12-11
+- Item / step: T1.1.8 — Iterators & iterables (concept flow)
+- Flow step: 1 of 6 — not started (restart T1.1.8 from the beginning next session)
+- File: scratch/t1.1/t1.1.8-iterators.ts (then src/lib/iter/ for ITER-I1)
+- Machine / OS: Linux (bash)
+- Last updated: 2026-12-13
 
 ### Completed
 
-- Topic items: T1.0.1–T1.0.9, T1.1.1–T1.1.4
+- Topic items: T1.0.1–T1.0.9, T1.1.1–T1.1.7
 - Milestones: M0
 - Library steps: —
 
@@ -61,7 +61,7 @@ _Maintained by the AI instructor (Appendix B). Updated after every completed ste
 
 ### Next up
 
-- Finish T1.1.5 doubt-clearing (Classes), then move to T1.1.6 (Property descriptors & reflection)
+- Start T1.1.8 (Iterators & iterables) from step 1, then build ITER-I1 (src/lib/iter/) and M1
 
 ---
 

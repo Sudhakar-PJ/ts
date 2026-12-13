@@ -1,0 +1,11 @@
+{
+  "name": "dual-module-demo",
+  "version": "1.0.0",
+  "type": "module",
+  "exports": {
+    ".": {
+      "import": "./lib.mjs",
+      "require": "./lib.cjs"
+    }
+  }
+}
