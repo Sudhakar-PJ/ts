@@ -33,7 +33,7 @@ _Maintained by the AI instructor (Appendix B). Updated after every completed ste
 
 - Section: T1.1 — JavaScript Execution Model
 - Item / step: T1.1.8 — Iterators & iterables (concept flow)
-- Flow step: 1 of 6 — not started (restart T1.1.8 from the beginning next session)
+- Flow step: 5 of 6 — doubt clearing (concept, pseudocode, example, and line-by-line explanation done; waiting for doubts / permission to move on)
 - File: scratch/t1.1/t1.1.8-iterators.ts (then src/lib/iter/ for ITER-I1)
 - Machine / OS: Linux (bash)
 - Last updated: 2026-12-13
@@ -61,7 +61,7 @@ _Maintained by the AI instructor (Appendix B). Updated after every completed ste
 
 ### Next up
 
-- Start T1.1.8 (Iterators & iterables) from step 1, then build ITER-I1 (src/lib/iter/) and M1
+- Clear any doubts on T1.1.8 (Iterators & iterables), finish step 6, then build ITER-I1 (src/lib/iter/) and M1
 
 ---
 
