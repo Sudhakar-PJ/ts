@@ -33,9 +33,9 @@ _Maintained by the AI instructor (Appendix B). Updated after every completed ste
 
 - Section: T1.1 — JavaScript Execution Model
 - Item / step: M1 — First ghstats pipeline over local fixture (project flow)
-- Flow step: 1 of 6 — concept & fixture setup
-- File: 0 of 4 — test/fixtures/sample-hour.ndjson (setup)
-- Machine / OS: Windows (PowerShell)
+- Flow step: 6 of 6 — run, test & M1 milestone review (CLI runs passed; npm run check + milestone review next)
+- File: 4 of 4 — src/cli/index.ts (all 4 files complete)
+- Machine / OS: Windows (Git Bash)
 - Last updated: 2026-12-18
 
 ### Completed
@@ -61,7 +61,7 @@ _Maintained by the AI instructor (Appendix B). Updated after every completed ste
 
 ### Next up
 
-- Build M1 (fixtures, GitHub event guards under src/cli/sources/github/, and CLI pipeline), then start T1.2
+- Run npm run check, complete M1 milestone review, then start T1.2 — Async Model
 
 ---
 
