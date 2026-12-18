@@ -32,17 +32,17 @@ _Maintained by the AI instructor (Appendix B). Updated after every completed ste
 ### Current position
 
 - Section: T1.1 — JavaScript Execution Model
-- Item / step: T1.1.8 — Iterators & iterables (concept flow)
-- Flow step: 5 of 6 — doubt clearing (concept, pseudocode, example, and line-by-line explanation done; waiting for doubts / permission to move on)
-- File: scratch/t1.1/t1.1.8-iterators.ts (then src/lib/iter/ for ITER-I1)
-- Machine / OS: Linux (bash)
-- Last updated: 2026-12-13
+- Item / step: M1 — First ghstats pipeline over local fixture (project flow)
+- Flow step: 1 of 6 — concept & fixture setup
+- File: 0 of 4 — test/fixtures/sample-hour.ndjson (setup)
+- Machine / OS: Windows (PowerShell)
+- Last updated: 2026-12-18
 
 ### Completed
 
-- Topic items: T1.0.1–T1.0.9, T1.1.1–T1.1.7
+- Topic items: T1.0.1–T1.0.9, T1.1.1–T1.1.8
 - Milestones: M0
-- Library steps: —
+- Library steps: ITER I1
 
 ### Open questions / doubts to revisit
 
@@ -61,7 +61,7 @@ _Maintained by the AI instructor (Appendix B). Updated after every completed ste
 
 ### Next up
 
-- Clear any doubts on T1.1.8 (Iterators & iterables), finish step 6, then build ITER-I1 (src/lib/iter/) and M1
+- Build M1 (fixtures, GitHub event guards under src/cli/sources/github/, and CLI pipeline), then start T1.2
 
 ---
 
