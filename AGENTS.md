@@ -32,15 +32,15 @@ _Maintained by the AI instructor (Appendix B). Updated after every completed ste
 ### Current position
 
 - Section: T1.2 — Async Model
-- Item / step: M1 milestone review complete; ready for T1.2 overview & T1.2.1
-- Flow step: Waiting for permission to start T1.2
+- Item / step: T1.2.2 Microtasks vs macrotasks completed; ready for T1.2.3 Promises
+- Flow step: Waiting to start T1.2.3 from the beginning
 - File: —
 - Machine / OS: Windows (PowerShell)
-- Last updated: 2026-12-21
+- Last updated: 2026-12-23
 
 ### Completed
 
-- Topic items: T1.0.1–T1.0.9, T1.1.1–T1.1.8
+- Topic items: T1.0.1–T1.0.9, T1.1.1–T1.1.8, T1.2.1–T1.2.2
 - Milestones: M0, M1
 - Library steps: ITER I1
 
@@ -51,7 +51,7 @@ _Maintained by the AI instructor (Appendix B). Updated after every completed ste
 ### Scores & notes
 
 - Event-loop quiz: —
-- Quiz bank size: 0/20 (≥ 12 before leaving T1.2)
+- Quiz bank size: 2/20 (≥ 12 before leaving T1.2)
 - type-challenges: 0 done (2–3 a week from T1.4)
 - NOTES.md entries: 0/5
 
@@ -61,7 +61,7 @@ _Maintained by the AI instructor (Appendix B). Updated after every completed ste
 
 ### Next up
 
-- Start T1.2 — Async Model (section overview, then T1.2.1 Event loop phases)
+- Start T1.2.3 — Promises from the beginning (concept flow)
 
 ---
 
